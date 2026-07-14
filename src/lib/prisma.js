@@ -5,7 +5,9 @@ import { Pool } from "pg";
 const globalForPrisma = globalThis;
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-const adapter = new PrismaPg(pool);
+const adapter = new PrismaPg(pool, {
+  schema: process.env.PRISMA_SCHEMA || "public",
+});
 
 export const prisma =
   globalForPrisma.prisma ||
